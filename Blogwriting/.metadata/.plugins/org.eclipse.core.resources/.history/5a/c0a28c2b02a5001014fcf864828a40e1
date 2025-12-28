@@ -1,0 +1,13 @@
+package com.blogwriting.blog.service;
+
+import java.util.List;
+
+import com.blogwriting.blog.model.Register;
+
+public interface ContactUsService {
+	Register Insert(Register r);
+	void delete(int id);
+	Register update(int id,Register r);
+	Register search(int id);
+	List<Register>getAll();
+}

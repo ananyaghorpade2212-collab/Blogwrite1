@@ -1,0 +1,17 @@
+package com.blogwriting.blog.service;
+
+import java.util.List;
+
+import com.blogwriting.blog.model.Register;
+
+
+public interface AdminLoginService {
+
+	AdminLogin Insert(AdminLogin r);
+	void delete(int id);
+	AdminLogin update(int id,AdminLogin r);
+	AdminLogin search(int id);
+	List<AdminLogin>getAll();
+	List<Register> login(String emailid,String password);
+	Register searchByemail(String emailid);
+	}

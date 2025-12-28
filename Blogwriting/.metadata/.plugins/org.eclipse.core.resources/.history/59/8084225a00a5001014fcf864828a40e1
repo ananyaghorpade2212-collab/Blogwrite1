@@ -1,0 +1,14 @@
+package com.blogwriting.blog.service;
+
+import java.util.List;
+
+import com.blogwriting.blog.model.Register;
+
+public interface AdminLoginService {
+
+		Register Insert(AdminLoginService r);
+		void delete(int id);
+		AdminLoginService update(int id,AdminLoginService r);
+		AdminLoginService search(int id);
+		List<AdminLoginService>getAll();
+}

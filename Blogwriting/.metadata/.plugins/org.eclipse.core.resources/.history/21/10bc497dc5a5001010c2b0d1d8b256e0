@@ -1,0 +1,5 @@
+package com.blogwriting.blog.controller;
+
+public class RegisterController {
+
+}

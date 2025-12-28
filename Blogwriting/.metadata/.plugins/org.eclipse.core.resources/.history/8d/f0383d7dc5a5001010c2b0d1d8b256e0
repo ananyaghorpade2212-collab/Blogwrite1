@@ -1,0 +1,48 @@
+package com.blogwriting.blog.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
+import com.blogwriting.blog.model.AdminLogin;
+import com.blogwriting.blog.model.Register;
+@Service
+public class AdminLoginServiceImpl implements AdminLoginService{
+     @Autowired
+     @Qualifier("admiRepo")
+     private AdminLogin admiRepo;
+	@Override
+	public AdminLogin Insert(AdminLogin r) {
+		// TODO Auto-generated method stub
+		return admiRepo.save(r);
+	}
+
+	@Override
+	public void delete(int id) {
+		AdminLogin r=admiRepo.findById(id).orEleseThrow(()->new ResourceNotFoundException("Not found"))
+				admiRepo.deleteById(id);
+	}
+
+	@Override
+	public AdminLogin update(int id, AdminLogin r) {
+		AdminLogin rold=admiRepo.findById(id).orEleseThrow(()->new ResourceNotFoundException("Not found"))
+				rold.setEmail(r.getEmail());
+				rold.setPassword(r.getPassword());
+				return admiRepo.save(rold);
+	}
+
+	@Override
+	public AdminLogin search(int id) {
+		AdminLogin rold=admiRepo.findById(id).orEleseThrow(()->new ResourceNotFoundException("Not found");
+		return rold;
+	}
+
+	@Override
+	public List<AdminLogin> getAll() {
+		// TODO Auto-generated method stub
+		return admiRepo.findAll();
+	}
+
+}

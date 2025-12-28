@@ -1,0 +1,69 @@
+package com.blogwriting.blog.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
+import com.blogwriting.blog.exception.ResourceNotFoundException;
+import com.blogwriting.blog.model.Register;
+import com.blogwriting.blog.repository.RegisterRepository;
+
+@Service
+public class RegisterServiceImpl implements RegisterService {
+
+    @Autowired
+    @Qualifier("regRepo") // ✅ Ensure this matches your @Repository bean name
+    private RegisterRepository regRepo;
+
+    @Override
+    public Register insert(Register r) { // ✅ method name should start lowercase (Java convention)
+        return regRepo.save(r);
+    }
+
+    @Override
+    public void delete(int id) {
+        Register r = regRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + id));
+        regRepo.deleteById(id);
+    }
+
+    @Override
+    public Register update(int id, Register r) {
+        Register existing = regRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + id));
+
+        existing.setName(r.getName());
+        existing.setAddress(r.getAddress());
+        existing.setMobile(r.getMobile());
+        existing.setPassword(r.getPassword());
+        existing.setGender(r.getGender());
+        existing.setState(r.getState());
+        existing.setEmail(r.getEmail());
+        existing.setCountry(r.getCountry());
+
+        return regRepo.save(existing);
+    }
+
+    @Override
+    public Register search(int id) {
+        return regRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + id));
+    }
+
+    @Override
+    public List<Register> getAll() {
+        return regRepo.findAll();
+    }
+
+    @Override
+    public List<Register> login(String emailId, String password) {
+        return regRepo.findAllByEmailIdAndPassword(emailId, password);
+    }
+
+    @Override
+    public Register searchByEmail(String emailId) {
+        return regRepo.findByEmailId(emailId);
+    }
+}

@@ -1,0 +1,7 @@
+package com.blogwriting.blog.service;
+@Service
+public class BlogWritingServiceImpl implements BlogWritingService{
+	@Autowired
+	
+
+}

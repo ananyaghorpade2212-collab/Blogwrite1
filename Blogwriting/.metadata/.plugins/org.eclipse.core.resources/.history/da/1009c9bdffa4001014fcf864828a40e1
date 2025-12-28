@@ -1,0 +1,12 @@
+package com.blogwriting.blog.service;
+
+import java.util.List;
+
+public interface AdminLogin {
+
+	AdminLogin Insert(AdminLogin r);
+		void delete(int id);
+		AdminLogin update(int id,AdminLogin r);
+		AdminLogin search(int id);
+		List<AdminLogin>getAll();
+}

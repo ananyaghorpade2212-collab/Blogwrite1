@@ -1,0 +1,9 @@
+package com.blogwriting.blog.repository;
+
+@Repository
+@Qualifier("regRepo")
+public interface RegisterRepository extends JpaRepository<Register,Integer>
+
+{
+
+}

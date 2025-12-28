@@ -1,0 +1,19 @@
+body {
+  background:pink;
+  color: #e414a9;
+  font-family: 'Georgia', serif;
+  text-align: center;
+  padding: 20px;
+}
+h1, h2 {
+  color: #b91c1c;
+}
+.btn-primary {
+  background-color: #1b1be7;
+  border: none;
+  border-radius: 20px;
+  margin-left: 40rem;
+}
+.btn-primary:hover {
+  background-color: #1010d6;
+}

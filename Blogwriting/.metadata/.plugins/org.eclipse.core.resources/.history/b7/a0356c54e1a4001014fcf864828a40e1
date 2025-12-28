@@ -1,0 +1,20 @@
+package com.blogwriting.blog.controller;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+
+@Entity
+public class BlogWritingController {
+	@Id
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	private int regid;
+	@NotBlank(message="Title must be not blank")
+	@Pattern(regexp="^[a-zA-z\s]+$",message="Title must contain alphabets")
+	private String Title;
+	private String Date;
+	
+}

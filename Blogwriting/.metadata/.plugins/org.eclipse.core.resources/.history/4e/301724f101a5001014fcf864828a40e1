@@ -1,0 +1,5 @@
+package com.blogwriting.blog.service;
+
+public interface ContactUsService {
+
+}

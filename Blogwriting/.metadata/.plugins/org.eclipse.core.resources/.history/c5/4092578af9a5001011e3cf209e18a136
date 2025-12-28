@@ -1,0 +1,66 @@
+
+package com.blogwriting.blog.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.blogwriting.blog.model.AdminLogin;
+
+import com.blogwriting.blog.service.RegisterService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/")
+public class AdminLoginController {
+	
+	@Autowired
+	private RegisterService es;
+	
+	// GET all employees
+    @GetMapping("/AdminLogin")
+    public List<AdminLogin> getallemps() {
+    	List<AdminLogin>ls=es.getAll();
+		return ls;
+    }
+    
+    @PostMapping("/AdminLogin")
+	public ResponseEntity<AdminLogin> addem (@Valid @RequestBody Register e)
+	{
+    	AdminLogin em=es.insert(e);
+		return new ResponseEntity<AdminLogin>(em,HttpStatus.CREATED);
+	}
+	
+	@DeleteMapping("/AdminLogin/{admiRepo}")
+	public ResponseEntity<Void>del(@PathVariable("admiRepo")int custid)
+	{
+		es.delete(admiRepo);
+		return new ResponseEntity<Void>(HttpStatus.NO_CONTENT);
+	}
+	
+	@PutMapping("/Register/{admiRepo}")
+	public ResponseEntity<AdminLogin>update(@PathVariable("admiRepo")int custid,@Valid @RequestBody AdminLogin emp)
+	{
+		AdminLogin em=es.update(custid,emp);
+		return new ResponseEntity<AdminLogin>(em,HttpStatus.OK);
+	}
+	
+	@GetMapping("/Register/{admiRepo}")
+	public ResponseEntity<AdminLogin>search(@PathVariable("admiRepo")int custid)
+	{
+		AdminLogin em=es.search("admiRepo");
+		return new ResponseEntity<AdminLogin>(em,HttpStatus.OK);
+	}
+	
+}

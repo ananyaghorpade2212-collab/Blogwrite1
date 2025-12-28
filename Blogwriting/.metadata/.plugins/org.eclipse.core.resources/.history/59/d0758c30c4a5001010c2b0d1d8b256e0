@@ -1,0 +1,77 @@
+package com.blogwriting.blog.controller;
+
+import java.util.List;
+import com.blogwriting.blog.model.Register;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.blogwriting.blog.repository.RegisterRepository;
+import com.blogwriting.blog.service.RegisterService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/")
+public class RegisterController {
+	
+	@Autowired
+	private RegisterService es;
+	
+	// GET all employees
+    @GetMapping("/Register")
+    public List<Register> getallemps() {
+    	List<Register>ls=es.getAll();
+		return ls;
+    }
+    
+    @PostMapping("/Register")
+	public ResponseEntity<Register> addem (@Valid @RequestBody RegisterRepository e)
+	{
+    	Register em=es.insert(e);
+		return new ResponseEntity<Register>(em,HttpStatus.CREATED);
+	}
+	
+	@DeleteMapping("/Register/{custid}")
+	public ResponseEntity<Void>del(@PathVariable("empid")int regid)
+	{
+		es.delete(regid);
+		return new ResponseEntity<Void>(HttpStatus.NO_CONTENT);
+	}
+	
+	@PutMapping("/Register/{empid}")
+	public ResponseEntity<RegisterRepository>update(@PathVariable("empid")int custid,@Valid @RequestBody Register emp)
+	{
+		Register em=es.update(id,emp);
+		return new ResponseEntity<register>(em,HttpStatus.OK);
+	}
+	
+	@GetMapping("/Register/{empid}")
+	public ResponseEntity<Register>search(@PathVariable("empid")int custid)
+	{
+		RegisterRepository em=es.search(empid);
+		return new ResponseEntity<Register>(em,HttpStatus.OK);
+	}
+	
+	@GetMapping("/Register/{email}/{password}")
+	public ResponseEntity<List<RegisterRepository>>login(@PathVariable("empid")String emailid,String password)
+	{
+		List<RegisterRepository> em=es.login(emailid,password);
+		return new ResponseEntity<List<RegisterRepository>>(em,HttpStatus.OK);
+	}
+	
+	@GetMapping("/Register/{email}")
+	public ResponseEntity<RegisterRepository>findByEmail(@PathVariable("empid")String email)
+	{
+		Register em=es.findByEmailId(email);
+		return new ResponseEntity<RegisterRepository>(em,HttpStatus.OK);
+	}
+}

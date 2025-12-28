@@ -1,0 +1,59 @@
+package com.blogwriting.blog.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
+import com.blogwriting.blog.model.BlogWriting;
+import com.blogwriting.blog.model.ContactUs;
+import com.blogwriting.blog.model.Register;
+import com.blogwriting.blog.repository.ContactUsRepository;
+import com.blogwriting.blog.repository.RegisterRepository;
+
+@Service
+public class ContactUsServiceImpl implements ContactUsService {
+    @Autowired
+    @Qualifier("ConRepo")
+    private ContactUsRepository ConRepo;
+    
+	@Override
+	public ContactUs Insert(ContactUs r) {
+		// TODO Auto-generated method stub
+		return ConRepo.save(r);
+	}
+
+	@Override
+	public void delete(int id) {
+		BlogWriting	 r=ConRepo.findById(id).orEleseThrow(()->new ResourceNotFoundException("Not found"+id));
+		ConRepo.deleteById(id);
+		
+		
+	}
+
+	@Override
+	public ContactUs update(int id, ContactUs r) {
+		Register rold=conRepo.findById(id).orEleseThrow(()->new ResourceNotFoundException("Not found"+id));
+				rold.setName(r.getName());	
+				
+				rold.setEmail(r.getEmail());
+				rold.setcontent(r.getContent());
+				return conRepo.save(rold);
+			}
+	
+
+	@Override
+	public ContactUs search(int id) {
+		ContactUs rold=conRepo.findById(id).orEleseThrow(()->new ResourceNotFoundException("Not found"+id));
+				
+		return rold;
+	}
+
+	@Override
+	public List<ContactUs> getAll() {
+		// TODO Auto-generated method stub
+		return  conRepo.findAll();;
+	}
+
+}
