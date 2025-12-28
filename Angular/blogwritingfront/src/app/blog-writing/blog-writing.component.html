@@ -1,0 +1,23 @@
+<div class="blog-container">
+  <h2>Write a Blog Post</h2>
+  
+  <form (ngSubmit)="submitdata()">
+    
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input id="title" type="text" formControlName="title" placeholder="Enter blog title" />
+    </div>
+
+    <div class="form-group">
+      <label for="date">Date</label>
+      <input id="date" type="date" formControlName="date" />
+    </div>
+
+    <div class="form-group">
+      <label for="content">Blog Content</label>
+      <textarea id="content" rows="8" formControlName="content" placeholder="Write your blog here..."></textarea>
+    </div>
+
+    <button type="submit">Submit Blog</button>
+  </form>
+</div>
